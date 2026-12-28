@@ -4,9 +4,9 @@ import { Store } from './store.js';
 
 const store = new Store(join(process.env.DATA_DIR ?? 'data', 'simrelay.db'));
 const lockOut = process.argv.includes('--lock-out');
-if (lockOut) store.lockOut();
 const password = newPassword();
 await store.setPassword(password, { temporary: true });
+if (lockOut) store.lockOut(); // Only now, when nobody is signed in who could undo it.
 store.close();
 console.log(
   lockOut

@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createHash, createHmac, scryptSync } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import http from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { createApp } from '../src/app.js';
 import { FailureLimiter, isEasyPassword, networkOf } from '../src/auth.js';
 import { Store } from '../src/store.js';
@@ -240,6 +242,23 @@ test('deleted messages leave nothing behind in the files, and waiting ones are d
   for (const name of [file, `${file}-wal`]) {
     if (existsSync(name)) assert.equal(readFileSync(name).includes('a very private message'), false, name);
   }
+  disk.close();
+  rmSync(folder, { recursive: true });
+});
+
+test('the lock-out command leaves nothing behind that still works', async () => {
+  const folder = mkdtempSync(join(tmpdir(), 'simrelay-'));
+  const disk = new Store(join(folder, 'simrelay.db'));
+  await disk.setPassword(PASSWORD);
+  const token = disk.createApiToken();
+  const phone = disk.pairPhone(disk.createPairCode().code, 'Phone');
+  const { secret } = disk.createSession();
+  const script = new URL('../src/reset-password.js', import.meta.url);
+  const said = execFileSync(process.execPath, [fileURLToPath(script), '--lock-out'], { env: { DATA_DIR: folder }, stdio: ['ignore', 'pipe', 'ignore'] }).toString();
+  assert.deepEqual([disk.isApiToken(token), disk.isPhoneToken(phone), disk.hasSession(secret)], [false, false, false]);
+  assert.equal(await disk.checkPassword(PASSWORD), false);
+  assert.equal(await disk.checkPassword(/own: (\S+)/.exec(said)[1]), true);
+  assert.equal(disk.mustChangePassword(), true);
   disk.close();
   rmSync(folder, { recursive: true });
 });

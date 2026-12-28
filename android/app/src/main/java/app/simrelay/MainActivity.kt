@@ -112,8 +112,7 @@ class MainActivity : Activity() {
         if (requestCode != SCAN || resultCode != RESULT_OK || data == null) return
         val address = data.getStringExtra("address").orEmpty()
         val code = data.getStringExtra("code").orEmpty()
-        // Anyone can print a code. One for a server on the person's own network is safe to follow at once.
-        if (address.startsWith("http://")) connect(address, code) else confirmServer(address) { connect(address, code) }
+        confirmServer(address) { connect(address, code) } // Anyone can print a code.
     }
 
     private fun connectTyped() {

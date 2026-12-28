@@ -171,9 +171,10 @@ docker compose exec app npm run lock-out
   once. A pairing code works once, for 10 minutes.
 - **Your phone obeys only your server.** The app accepts plain HTTP only on private networks. There, it makes the server
   prove who it is before every request, so a stranger's computer at the same address on another network gets nothing. It
-  names the server and asks you before it connects to one on the internet.
-- **At home there is no encryption.** Someone who can already listen in on your home network could read the messages. If
-  that matters to you, use a domain with HTTPS.
+  also names the server and asks you before it connects.
+- **At home there is no encryption.** Someone who listens in on your home network could read your password, the messages
+  and the phone's key, and with them send SMS from your number. Use a domain with HTTPS if you do not trust everyone on
+  that network.
 - **Messages** are kept so the dashboard can show them, and erased after 30 days. They are not encrypted on the server, so
   whoever controls the server can read them.
 - **Containers** run without administrator rights, and cannot change their own files.
