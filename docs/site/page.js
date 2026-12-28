@@ -1,5 +1,8 @@
 import { countParts } from './sms.js';
 
+// The host serves both, and browsers only let a secure page copy text.
+if (location.href.startsWith('http://simrelay.mohammedk.me')) location.protocol = 'https:';
+
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
 const ARABIC = {
