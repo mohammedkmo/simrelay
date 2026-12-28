@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>SimRelay: send SMS from your own SIM</title>
+  <meta name="description" content="Your system sends one request, and your Android phone sends the message. Free and open source. One prompt sets it up.">
+  <link rel="canonical" href="https://simrelay.mohammedk.me/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://simrelay.mohammedk.me/">
+  <meta property="og:title" content="Send SMS from your own SIM.">
+  <meta property="og:description" content="Free and open source. Copy one prompt, and your AI assistant sets it up with you.">
+  <meta property="og:image" content="https://simrelay.mohammedk.me/site/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="site/icon.svg">
+  <link rel="preload" href="site/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site/style.css">
+  <script src="site/page.js" type="module"></script>
+</head>
+<body>
+  <header class="top">
+    <p class="brand"><img src="site/icon.svg" alt="" width="36" height="36">SimRelay</p>
+    <nav>
+      <a href="https://github.com/mohammedkmo/simrelay">GitHub</a>
+      <button type="button" id="language" lang="ar" hidden>العربية</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="sim">
+        <div class="sky" aria-hidden="true">
+          <div class="clouds far"></div>
+          <div class="handset">
+            <div class="screen">
+              <p class="brand"><img src="site/icon.svg" alt="" width="22" height="22">SimRelay</p>
+              <div class="mini">
+                <p class="online" data-ar="متصل">Online</p>
+                <p class="ready" data-ar="جاهز للإرسال.">Ready to send.</p>
+                <p class="server" dir="ltr">sms.example.com</p>
+              </div>
+            </div>
+          </div>
+          <p id="bubble" class="bubble" data-ar="عيد ميلاد سعيد يا سارة!">Happy birthday, Sara!</p>
+          <div class="clouds near"></div>
+        </div>
+        <div class="words">
+          <h1 data-ar="أرسل الرسائل القصيرة من شريحتك.">Send SMS from your own SIM.</h1>
+          <p class="lead" data-ar="يرسل نظامك طلبًا واحدًا، فيرسل هاتفك الأندرويد الرسالة. مجاني ومفتوح المصدر، ويعمل على خادمك أنت.">Your system sends one request, and your Android phone sends the message. It is free, open source, and runs on your own server.</p>
+          <div class="act">
+            <button type="button" class="primary" data-copy data-ar="انسخ الأمر">Copy the prompt</button>
+            <p class="glass" role="status" data-ar="الصقه في Claude أو ChatGPT أو أي مساعد ذكي آخر، وسيجهّز كل شيء معك.">Paste it into Claude, ChatGPT or another AI assistant. It sets everything up with you.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slip" id="slip">
+        <pre id="prompt" lang="en" dir="ltr" tabindex="0" aria-label="The prompt">Set up SimRelay for me. It is an open-source server that sends SMS through my own Android phone.
+Repository: https://github.com/mohammedkmo/simrelay
+
+HOW TO WORK WITH ME
+- Use my language and plain words. Ask one question at a time and wait for my answer.
+- Do every step you can do yourself. When something needs me, tell me exactly where to click and what to type. Then check that it worked before you go on.
+- Use the repository as it is. Do not rewrite it or build your own version.
+- Before anything that costs money, tell me the current monthly price and wait for my OK.
+- Never ask me for a password, a private key or a token, and never write one in this chat.
+- If my server already runs other things, do not change, stop or remove them.
+
+1. THE SERVER
+Ask where SimRelay should run: a server I already have, or a new one, and with which provider. Any provider is fine. It needs Linux, at least 512 MB of memory, a public IPv4 address, and Docker. Shared web hosting without Docker is not enough.
+Then find out how you can reach it, and use the first of these that works:
+  a. a connector (MCP) or command-line tool for my provider that you already have
+  b. SSH from this computer
+  c. neither: guide me through my provider's website, and give me the commands to paste into the server's console, one block at a time. I paste back what it prints.
+Make sure the server's IP address stays the same after a restart. Some providers need a "static", "reserved" or "elastic" IP address for that.
+
+2. MAKE THE SERVER SAFE
+- Allow SSH only with a key, not with a password. First check that signing in with the key works, so that I am not locked out.
+- Open only the ports 22, 80 and 443, in the provider's firewall and on the server.
+- Turn on automatic security updates.
+- Install Docker with the Compose plugin from Docker's own packages, and let it start with the server.
+
+3. THE ADDRESS
+Ask me: "Do you own a domain, such as example.com?"
+
+If I do:
+- Suggest a new name under it, such as sms.example.com. My website and e-mail on that domain then stay as they are.
+- Look up who runs its DNS (dig NS example.com). The record is added there, which may not be where I bought the domain.
+- Have this record added. If you have access to my DNS, show it to me and add it after my OK. If not, tell me where to click on that company's website:
+      Type: A    Name: sms    Value: the server's IPv4 address    TTL: automatic, or the lowest
+- Add only this record. Do not change or delete any other record, and do not change the nameservers.
+- At Cloudflare, set it to "DNS only" (grey cloud), not "Proxied".
+- Check for things that would block the certificate: an AAAA record for the same name must point to this server too, or not exist. If the domain has CAA records, they must allow letsencrypt.org.
+- Wait until dig +short A sms.example.com @1.1.1.1 and the same with @8.8.8.8 both answer with the server's IP address and nothing else. This often takes minutes, and sometimes hours. Do not start SimRelay before: after several failed tries, no certificate is given out for a while.
+
+If I want to buy one: I choose a registrar and pay there myself. Tell me the yearly price, also after the first year. Then go on as above.
+
+If I do not want one: use the server's IP address with dashes and ".sslip.io", for example 203-0-113-7.sslip.io. It is free and works at once, without any DNS record. I can move to my own domain later.
+
+4. START IT
+Clone the repository. Then check whether something on the server already uses port 80 or 443.
+- If nothing does: copy .env.example to .env, set DOMAIN to the address, and run: docker compose up -d --build
+  It gets the HTTPS certificate by itself.
+- If a web server is already there: run docker compose -f docker-compose.proxy.yml up -d --build instead. SimRelay then listens only on 127.0.0.1:8080. Add a new site for the address to that web server, with its own HTTPS certificate, and pass everything on to that port, with the headers shown in README.md. X-Forwarded-For must hold the address that connected to the web server, never what the visitor sent. Test its configuration before you reload it.
+
+5. CHECK IT
+From outside the server, https://ADDRESS/health must answer {"ok":true} with a valid certificate, and http://ADDRESS must lead to https. If not, read the logs and fix the cause. Do not just restart it again and again.
+
+6. MY PASSWORD, RIGHT AWAY
+Tell me to open https://ADDRESS now and sign in with the password: simrelay
+The page then asks me to choose my own password. Do not choose it for me. Wait until I say that I am in, then check that https://ADDRESS/dash/first-time answers {"firstTime":false}.
+The first password works for 30 minutes after a start. If I was too slow, run: docker compose restart app
+If it says the password is wrong, a stranger was faster. Follow "If someone else got in" in README.md.
+
+7. MY PHONE
+Tell me to choose "Connect phone" in the dashboard on my computer, scan the code with the camera of my Android phone, install the app from the page that opens, and connect. The app asks whether the server is mine and shows its address: it must be ADDRESS. The phone needs a SIM. If Android blocks the SMS permission: open the app's settings, tap the three dots, choose "Allow restricted settings", and try again.
+Then let me send a test message to a number I can check.
+
+8. MY OWN SYSTEM
+Ask which system or website should send the messages. Tell me to open "API" in the dashboard and create a token. I put it into that system's secret settings myself. It must stay on that system's server, and never be in a web page, a mobile app or a public repository. Show me the code for that system. The dashboard has an example to copy.
+
+9. FINISH
+Check that SimRelay comes back by itself after a restart of the server, if I agree to one. Then give me a short summary to keep: the address, the provider, the server's IP address, what it costs each month, how to reach the server, and the folder with SimRelay in it. Tell me that README.md explains how to update it, back it up, change its address, and set a new password.</pre>
+        <button type="button" id="more" class="secondary" aria-expanded="false" aria-controls="prompt" hidden data-ar="اعرض الأمر كاملًا">Show the whole prompt</button>
+      </div>
+    </section>
+
+    <section class="after">
+      <h2 data-ar="ماذا يحدث بعد لصقه">What happens after you paste it</h2>
+      <ol>
+        <li>
+          <h3 data-ar="الخادم">Your server</h3>
+          <p data-ar="يسألك أين سيعمل SimRelay: على خادم لديك، أو على خادم صغير تستأجره من أي مزوّد. لا يشتري شيئًا دون موافقتك.">It asks where SimRelay should run: on a server you have, or a small one you rent from any provider. It buys nothing without your OK.</p>
+        </li>
+        <li>
+          <h3 data-ar="العنوان">Your address</h3>
+          <p data-ar="يربط نطاقك، مثل sms.example.com، ويخبرك أين تضغط بالضبط. ليس لديك نطاق؟ تحصل على عنوان مجاني.">It connects your domain, such as sms.example.com, and tells you exactly where to click. No domain? You get a free address.</p>
+        </li>
+        <li>
+          <h3 data-ar="الهاتف">Your phone</h3>
+          <p data-ar="تمسح رمزًا بهاتفك الأندرويد، وتثبّت التطبيق، وتسمح له بإرسال الرسائل.">You scan a code with your Android phone, install the app, and allow it to send SMS.</p>
+        </li>
+        <li>
+          <h3 data-ar="نظامك">Your system</h3>
+          <p data-ar="يعطيك الكود المناسب لموقعك أو متجرك أو تطبيقك، ثم ترسل أول رسالة منه.">It gives you the code for your website, shop or app, and you send the first message from there.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="try">
+      <div class="intro">
+        <h2 data-ar="طلب واحد، رسالة واحدة">One request, one message</h2>
+        <p data-ar="اكتب رسالة وشاهد كيف يتغير الطلب. لا يُرسل شيء من هنا.">Write a message and watch the request change. Nothing is sent from here.</p>
+      </div>
+      <div class="pair">
+        <div class="sim small">
+          <div class="sky" aria-hidden="true"><div class="clouds far"></div><div class="clouds near"></div></div>
+          <textarea id="text" maxlength="300" rows="3" aria-label="Your message" data-ar-label="رسالتك" data-ar="تذكير: موعدك غدًا الساعة العاشرة.">Reminder: your appointment is tomorrow at 10.</textarea>
+          <p id="count" class="glass" role="status">1 SMS</p>
+        </div>
+        <pre class="code" lang="en" dir="ltr"><code id="request">curl -X POST https://sms.example.com/api/send \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"to": "+9647701234567", "text": "Reminder: your appointment is tomorrow at 10."}'</code></pre>
+      </div>
+    </section>
+
+    <section class="see">
+      <div class="intro">
+        <h2 data-ar="تابع كل رسالة">See every message</h2>
+        <p data-ar="تعرض لوحة التحكم ما أُرسل وما ينتظر. ومنها تحدد كم رسالة يرسل هاتفك في الدقيقة وفي اليوم.">The dashboard shows what was sent and what is waiting. You also set how many messages your phone sends in a minute and in a day.</p>
+      </div>
+      <img class="only-en" src="site/dashboard-en.webp" alt="The dashboard, with a field to write a message and a list of sent ones" width="1472" height="1168" loading="lazy">
+      <img class="only-ar" src="site/dashboard-ar.webp" alt="لوحة التحكم وفيها حقل لكتابة رسالة وقائمة بالرسائل المرسلة" width="1472" height="1168" loading="lazy">
+    </section>
+
+    <section class="know">
+      <h2 data-ar="قبل أن تبدأ">Before you start</h2>
+      <dl>
+        <div>
+          <dt data-ar="ما تحتاجه">What you need</dt>
+          <dd data-ar="هاتف أندرويد 8 أو أحدث مع شريحة، وخادم لينكس صغير. لا تسمح هواتف آيفون للتطبيقات بإرسال الرسائل القصيرة.">An Android phone, version 8 or newer, with a SIM, and a small Linux server. iPhones do not let apps send SMS.</dd>
+        </div>
+        <div>
+          <dt data-ar="كم يكلّف">What it costs</dt>
+          <dd data-ar="SimRelay مجاني. تدفع ثمن خادمك وباقة الرسائل المعتادة في شريحتك.">SimRelay is free. You pay for your server and for the normal SMS plan of your SIM.</dd>
+        </div>
+        <div>
+          <dt data-ar="لماذا يصلح">What it is for</dt>
+          <dd data-ar="التهاني والتذكيرات والإشعارات ورموز الدخول لأشخاص ينتظرونها. وليس للتسويق الجماعي، فشركات الاتصال توقف الشرائح التي ترسله.">Birthday wishes, reminders, notifications and sign-in codes for people who expect them. Not for bulk marketing: mobile operators block SIMs that send it.</dd>
+        </div>
+        <div>
+          <dt data-ar="أين تُحفظ رسائلك">Where your messages are</dt>
+          <dd data-ar="على خادمك وهاتفك. ويمسحها الخادم بعد 30 يومًا.">On your own server and your phone. The server erases them after 30 days.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="end">
+    <button type="button" class="primary" data-copy data-ar="انسخ الأمر">Copy the prompt</button>
+    <nav>
+      <a href="https://github.com/mohammedkmo/simrelay#by-hand-on-a-server" data-ar="التثبيت يدويًا">Set it up by hand</a>
+      <a href="https://github.com/mohammedkmo/simrelay/issues" data-ar="الإبلاغ عن مشكلة">Report a problem</a>
+      <a href="https://github.com/mohammedkmo/simrelay/blob/main/LICENSE" data-ar="رخصة MIT">MIT license</a>
+    </nav>
+  </footer>
+</body>
+</html>

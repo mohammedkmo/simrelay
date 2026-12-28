@@ -81,9 +81,9 @@ If it says the password is wrong, a stranger was faster. Follow "If someone else
 
 7. MY PHONE
 Tell me to choose "Connect phone" in the dashboard on my computer, scan the code with the camera of my Android phone,
-install the app from the page that opens, and connect. The app asks whether the server is mine and shows its address: it
-must be ADDRESS. The phone needs a SIM. If Android blocks the SMS permission: open
-the app's settings, tap the three dots, choose "Allow restricted settings", and try again.
+install the app from the page that opens, and connect. The app asks whether the server is mine and shows its address:
+it must be ADDRESS. The phone needs a SIM. If Android blocks the SMS permission: open the app's settings, tap the
+three dots, choose "Allow restricted settings", and try again.
 Then let me send a test message to a number I can check.
 
 8. MY OWN SYSTEM

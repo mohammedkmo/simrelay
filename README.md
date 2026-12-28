@@ -1,5 +1,7 @@
 # SimRelay
 
+[simrelay.mohammedk.me](https://simrelay.mohammedk.me)
+
 Send SMS from your own systems through your own Android phone and SIM. No SMS provider, and no cost beyond your normal
 SMS plan.
 
@@ -202,6 +204,9 @@ The APK in this repository is signed with the project's own key. Its certificate
 ```text
 e404fba12abe01006b84aafc6452dd50645fb9120c535f0efa9af683faf70207
 ```
+
+The website is in `docs`. When you change the prompt in `DEPLOY_PROMPT.md` or the rules in `server/src/sms.js`, change the
+copies there too. `npm test` tells you when they differ.
 
 **Before you publish an APK of your own,** sign it with your own key. Without one it is signed with your computer's debug key, and
 people would have to uninstall the app to move to a properly signed version later. Create a key, keep a backup of it,
