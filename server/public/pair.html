@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Connect this phone to SimRelay</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/pair.js" type="module"></script>
+</head>
+<body>
+  <button type="button" class="language"></button>
+  <main class="page">
+    <img src="/icon.svg" alt="" width="44" height="44">
+    <h1>Connect this phone.</h1>
+    <ol id="steps" class="steps">
+      <li>
+        <h2>Install the app</h2>
+        <p>If Android asks, allow your browser to install apps. Skip this if SimRelay is already on this phone.</p>
+        <a class="button" href="/simrelay.apk">Download SimRelay</a>
+      </li>
+      <li>
+        <h2>Come back here and open it</h2>
+        <p>The address and code are filled in for you. Tap Connect in the app.</p>
+        <a id="open" class="button" href="#">Open SimRelay</a>
+      </li>
+    </ol>
+    <p id="manual" class="note">If the app does not open, start it yourself and enter this code: <strong id="code" dir="ltr"></strong></p>
+    <p id="missing" class="missing" hidden>This link has no pairing code. Open the dashboard and scan the code again.</p>
+  </main>
+</body>
+</html>

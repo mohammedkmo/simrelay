@@ -1,0 +1,24 @@
+# For a server whose ports 80 and 443 already belong to another web server, such as Nginx, Apache or Traefik.
+# Use it in place of docker-compose.yml: docker compose -f docker-compose.proxy.yml up -d --build
+# Then let that web server pass your address on to 127.0.0.1:8080.
+services:
+  app:
+    build: ./server
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp]
+    pids_limit: 200
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "3" }
+    environment:
+      TRUST_PROXY: "1"
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080"
+    volumes:
+      - data:/data
+
+volumes:
+  data:

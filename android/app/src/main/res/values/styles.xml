@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Light in every phone setting, like the dashboard. -->
+    <style name="App" parent="android:Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:windowBackground">@color/page</item>
+        <item name="android:statusBarColor">@color/page</item>
+        <item name="android:navigationBarColor">@color/page</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="29">false</item>
+        <item name="android:colorAccent">@color/blue</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/muted</item>
+    </style>
+    <style name="Text">
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineSpacingMultiplier">1.15</item>
+        <item name="android:fontFamily">@font/regular</item>
+    </style>
+    <style name="Text.Note">
+        <item name="android:textColor">@color/muted</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="Text.Title">
+        <item name="android:fontFamily">@font/medium</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+    <style name="Text.Headline">
+        <item name="android:fontFamily">@font/medium</item>
+        <item name="android:textColor">@color/card</item>
+        <item name="android:textSize">40sp</item>
+        <item name="android:letterSpacing">@dimen/headline_spacing</item>
+        <item name="android:lineSpacingMultiplier">0.95</item>
+    </style>
+    <style name="Header">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">0dp</item>
+    </style>
+    <!-- The white paper tucked under the card. -->
+    <style name="Slip">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginHorizontal">12dp</item>
+        <item name="android:layout_marginTop">-28dp</item>
+        <item name="android:background">@drawable/slip</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingHorizontal">20dp</item>
+        <item name="android:paddingTop">48dp</item>
+        <item name="android:paddingBottom">22dp</item>
+    </style>
+    <style name="Input">
+        <item name="android:background">@drawable/input</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingHorizontal">20dp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">@font/medium</item>
+        <!-- An address and a code read from left to right in every language. -->
+        <item name="android:textDirection">ltr</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
+    <!-- Its blue glass background is drawn by GlassPill. -->
+    <style name="Action">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingHorizontal">26dp</item>
+        <item name="android:textColor">@color/card</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">@font/bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+    <style name="Action.Quiet">
+        <item name="android:background">@drawable/quiet_button</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingHorizontal">14dp</item>
+        <item name="android:textColor">@color/muted</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">@font/regular</item>
+    </style>
+</resources>

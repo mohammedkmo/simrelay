@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>SimRelay</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/libphonenumber.js" defer></script>
+  <script src="/dashboard.js" type="module"></script>
+</head>
+<body>
+  <button type="button" class="language"></button>
+
+  <main id="signin" class="gate" hidden>
+    <form id="signin-form" class="sim" method="post">
+      <div class="sky" aria-hidden="true"><div class="day"></div><div class="dusk"></div></div>
+      <h1 class="state">SimRelay</h1>
+      <input class="big" type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+      <div class="foot">
+        <div class="glass">
+          <p class="note error" role="alert" hidden></p>
+          <p id="first-time" class="note" hidden>First time here? The password is <strong>simrelay</strong>.</p>
+        </div>
+        <button class="primary">Sign in</button>
+      </div>
+    </form>
+  </main>
+
+  <main id="choose" class="gate" hidden>
+    <form id="choose-form" class="sim" method="post">
+      <div class="sky" aria-hidden="true"><div class="day"></div><div class="dusk"></div></div>
+      <h1 class="state">Choose your own password. You sign in with it from now on.</h1>
+      <input type="text" name="username" value="admin" autocomplete="username" hidden>
+      <input class="big" type="password" name="next" placeholder="New password" aria-label="New password" autocomplete="new-password" minlength="10" required>
+      <div class="foot">
+        <div class="glass">
+          <p class="note error" role="alert" hidden></p>
+          <p class="note">Use at least 10 characters.</p>
+          <label class="check"><input type="checkbox" name="show"> Show password</label>
+        </div>
+        <button class="primary">Save</button>
+      </div>
+    </form>
+  </main>
+
+  <main id="app" class="app" hidden>
+    <p class="brand"><img src="/icon.svg" alt="" width="36" height="36">SimRelay</p>
+    <nav id="tabs" class="tabs" role="tablist" aria-label="Sections" hidden>
+      <button role="tab" id="tab-messages" aria-controls="messages">Messages</button>
+      <button role="tab" id="tab-api" aria-controls="api">API</button>
+      <button role="tab" id="tab-settings" aria-controls="settings">Settings</button>
+    </nav>
+
+    <section id="messages" class="panel" role="tabpanel" aria-labelledby="tab-messages">
+      <div id="sim" class="sim">
+        <div class="sky" aria-hidden="true"><div class="day"></div><div class="dusk"></div></div>
+        <p class="state" role="status"><span id="dot" class="dot"></span><span id="status"></span><span id="left" class="left"></span></p>
+        <form id="compose" class="compose" novalidate hidden>
+          <textarea class="big" name="text" dir="auto" placeholder="Write a message" aria-label="Message"></textarea>
+          <p id="compose-note" class="note" role="status" hidden></p>
+          <div class="foot">
+            <div id="phone" class="phone" dir="ltr">
+              <button type="button" id="country" class="country" popovertarget="countries" aria-expanded="false">
+                <span class="flag"></span><span class="code"></span>
+                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 4.500 6 8l3.500-3.500"/></svg>
+              </button>
+              <input id="to" name="to" type="tel" inputmode="tel" aria-label="Phone number" aria-describedby="compose-note" autocomplete="off">
+              <svg class="check-mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="m6 10.300 2.700 2.700L14 7.500"/></svg>
+            </div>
+            <button class="primary">Send</button>
+          </div>
+        </form>
+        <div id="pairing" class="pairing" hidden>
+          <div class="pairing-text">
+            <h1>Connect your phone.</h1>
+            <p>Scan this with the Android phone that holds your SIM. It installs the app and connects it.</p>
+            <div class="glass">
+              <p class="note">Already have the app? Enter this address and code in it:</p>
+              <p class="pair-manual"><span id="pair-address" dir="ltr"></span><strong id="pair-code" dir="ltr"></strong></p>
+            </div>
+            <p id="pairing-warning" class="note error" hidden></p>
+            <button id="pairing-close" class="secondary">Cancel</button>
+          </div>
+          <div id="pairing-qr" class="qr"></div>
+        </div>
+      </div>
+      <div id="countries" class="countries" popover>
+        <input id="country-search" type="search" role="combobox" aria-expanded="true" aria-controls="country-list" aria-autocomplete="list" placeholder="Search country or code" aria-label="Search country or code" autocomplete="off">
+        <ul id="country-list" role="listbox" aria-label="Countries"></ul>
+        <p id="country-none" class="empty" hidden>No country matches.</p>
+      </div>
+      <div id="slip" class="slip">
+        <div id="waiting" class="waiting" hidden>
+          <p></p>
+          <button id="cancel-waiting" class="quiet">Cancel them</button>
+        </div>
+        <ul id="list" class="list"></ul>
+        <button id="more" class="more" hidden>Load more</button>
+        <p id="all-shown" class="empty" hidden></p>
+        <p id="empty" class="empty" hidden>Your messages come out here. Send one to your own number to try it.</p>
+      </div>
+    </section>
+
+    <section id="api" class="panel" role="tabpanel" aria-labelledby="tab-api" hidden>
+      <div class="sim back">
+        <div class="sky" aria-hidden="true"><div class="day"></div><div class="dusk"></div></div>
+        <div id="token-none" class="print">
+          <h1>Send from your own system.</h1>
+          <p>Create a token, then send any message with a single request.</p>
+          <button id="token-create" class="primary">Create token</button>
+        </div>
+        <div id="token-new" class="print" hidden>
+          <p>Your token. Copy it now. For your security, it is not shown again.</p>
+          <code id="token-value" class="token" dir="ltr"></code>
+          <button class="primary" data-copy="token-value">Copy token</button>
+        </div>
+        <div id="token-replace" class="print" hidden>
+          <p>Your token ends in</p>
+          <code id="token-hint" class="token" dir="ltr"></code>
+          <button id="token-regenerate" class="secondary">Replace token</button>
+        </div>
+      </div>
+      <div id="token-example" class="slip example" hidden>
+        <pre dir="ltr"><code id="example"></code></pre>
+        <div class="actions">
+          <button class="secondary" data-copy="example">Copy</button>
+          <button id="copy-prompt" class="secondary">Copy for Claude or ChatGPT</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings" class="panel settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+      <form id="limits" class="block">
+        <h2>Sending limits</h2>
+        <p>Messages over a limit wait and go out when there is room. A long message counts as more than one.</p>
+        <div class="fields">
+          <label class="field"><span>Per minute</span><input name="perMinute" type="number" min="1" inputmode="numeric" required></label>
+          <label class="field"><span>Per day</span><input name="perDay" type="number" min="1" inputmode="numeric" required></label>
+          <button class="secondary">Save limits</button>
+        </div>
+        <p class="note" role="status"></p>
+      </form>
+      <div id="phone-settings" class="block" hidden>
+        <h2>Phone</h2>
+        <p id="phone-line"></p>
+        <div class="actions">
+          <button id="phone-replace" class="secondary">Connect a different phone</button>
+          <button id="phone-forget" class="quiet">Disconnect</button>
+        </div>
+      </div>
+      <form id="password" class="block" method="post">
+        <h2>Password</h2>
+        <input type="text" name="username" value="admin" autocomplete="username" hidden>
+        <div class="fields">
+          <label class="field"><span>Current</span><input name="current" type="password" autocomplete="current-password" required></label>
+          <label class="field"><span>New</span><input name="next" type="password" autocomplete="new-password" minlength="10" required></label>
+          <button class="secondary">Change password</button>
+        </div>
+        <p class="note" role="status"></p>
+      </form>
+      <button id="signout" class="quiet">Sign out</button>
+    </section>
+  </main>
+
+  <dialog id="confirm">
+    <form method="dialog" class="stack">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="actions">
+        <button id="confirm-yes" value="yes" class="primary"></button>
+        <button value="no" class="quiet" autofocus>Go back</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

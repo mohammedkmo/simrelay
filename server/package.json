@@ -1,0 +1,20 @@
+{
+  "name": "simrelay",
+  "version": "0.1.0",
+  "description": "Send SMS from your own systems through your own phone and SIM.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/index.js",
+    "reset-password": "node --disable-warning=ExperimentalWarning src/reset-password.js",
+    "lock-out": "node --disable-warning=ExperimentalWarning src/reset-password.js --lock-out",
+    "test": "node --disable-warning=ExperimentalWarning --test"
+  },
+  "dependencies": {
+    "libphonenumber-js": "1.13.19",
+    "qrcode-generator": "2.0.4"
+  }
+}

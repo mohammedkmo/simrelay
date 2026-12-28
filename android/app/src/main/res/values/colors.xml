@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The same colours as style.css in the dashboard. -->
+    <color name="page">#F2F4F6</color>
+    <color name="card">#FFFFFF</color>
+    <color name="cell">#F2F4F6</color>
+    <color name="ink">#0B0D10</color>
+    <color name="muted">#626870</color>
+    <color name="blue">#0070CC</color>
+    <color name="bad">#B3262D</color>
+    <color name="good_dot">#6DFFA8</color>
+    <color name="warn_dot">#FFC24B</color>
+    <color name="glass">#D9FFFFFF</color>
+</resources>

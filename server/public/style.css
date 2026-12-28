@@ -1,0 +1,328 @@
+@font-face {
+  font-family: "Rubik";
+  src: url("/fonts/rubik-latin.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+  unicode-range: U+0000-02FF, U+0300-036F, U+1E00-1EFF, U+2010-2027, U+2030-206F, U+20A0-20CF, U+2100-22FF;
+}
+@font-face {
+  font-family: "Rubik";
+  src: url("/fonts/rubik-arabic.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+/* The SIM is the interface: a piece of sky to write messages on. Everything else stays quiet. */
+:root {
+  color-scheme: light;
+  --page: #f2f4f6;
+  --card: #fff;
+  --cell: #f2f4f6;
+  --ink: #0b0d10;
+  --muted: #626870;
+  --green: #14804f;
+  --orange: #f5762c;
+  --blue: #2f6ff2;
+  --red: #e5434a;
+  --red-text: #b3262d;
+  --dusk: 0;
+}
+@property --dusk { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 .9375rem/1.45 "Rubik", system-ui, sans-serif;
+  letter-spacing: -.004em;
+  -webkit-font-smoothing: antialiased;
+}
+/* Arabic letters are joined, so they are never pushed together. */
+[lang="ar"] body { letter-spacing: 0; line-height: 1.6; }
+h1, h2, p, ul, pre { margin: 0; }
+h1, .big { font-size: 3.125rem; font-weight: 500; line-height: 1.12; letter-spacing: -.03em; }
+[lang="ar"] :is(h1, .big) { font-size: 2.75rem; line-height: 1.4; letter-spacing: 0; }
+h2, legend { padding: 0; font-size: 1.0625rem; font-weight: 500; line-height: 1.4; letter-spacing: -.01em; }
+[lang="ar"] :is(h2, legend) { letter-spacing: 0; }
+ul { padding: 0; list-style: none; }
+strong { font-weight: 500; }
+.note { color: var(--muted); font-size: .875rem; text-wrap: pretty; }
+.note.error { color: var(--red-text); }
+.note.good { color: var(--green); }
+
+/* Controls */
+button, a.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 0;
+  border-radius: 6rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+/* Blue glass: one bright blue, a fine outline, and light along the inside of the top and bottom edges.
+   The inner lines fade out by themselves where the pill turns. */
+button.primary, a.button {
+  background: rgb(0 154 251 / .96);
+  color: #fff;
+  font-weight: 600;
+  backdrop-filter: blur(.75rem) saturate(1.5);
+  box-shadow:
+    inset 0 1.5px .5px -.5px rgb(110 236 255 / .95), inset 0 3px 2.5px -1.5px rgb(120 214 255 / .7),
+    inset 0 -1.5px .5px -.5px rgb(110 236 255 / .95), inset 0 -3px 2.5px -1.5px rgb(120 214 255 / .6),
+    0 0 0 .5px rgb(0 112 184 / .75), 0 .375rem 1.25rem rgb(16 58 130 / .14);
+  transition: filter .2s ease, transform .15s ease;
+}
+@supports (color: color(display-p3 0 0 0)) {
+  button.primary, a.button { background: color(display-p3 .278 .627 .957 / .96); }
+}
+:is(button.primary, a.button):hover { filter: brightness(1.05); }
+button.secondary { background: var(--card); color: var(--ink); }
+button.quiet { padding: 0; font-weight: 400; color: var(--muted); }
+button.quiet:hover { color: var(--ink); }
+button:active { transform: scale(.97); }
+button:disabled { cursor: default; }
+button:disabled { opacity: .55; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+input, textarea { width: 100%; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; }
+:is(input, textarea):focus { outline: 0; }
+::placeholder { color: inherit; opacity: 1; }
+.block input:not([type="radio"]) { min-height: 2.75rem; padding: 0 1.125rem; border-radius: 6rem; background: var(--cell); }
+.block input:not([type="radio"]):focus { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.field { display: grid; gap: .375rem; width: 100%; }
+.field span { font-size: .875rem; color: var(--muted); }
+.fields { display: flex; flex-wrap: wrap; gap: 1rem .625rem; align-items: end; width: 100%; }
+.fields .field { flex: 1 1 9rem; width: auto; }
+.actions { display: flex; flex-wrap: wrap; gap: .625rem 1.125rem; align-items: center; }
+.check { display: flex; align-items: center; gap: .5rem; min-height: 1.75rem; cursor: pointer; }
+.check input { width: 1.125rem; height: 1.125rem; margin: 0; accent-color: var(--ink); }
+.language { position: absolute; top: 1.5rem; inset-inline-end: max(1rem, 50% - 23rem); padding: 0; font-weight: 400; color: var(--muted); }
+.language:hover { color: var(--ink); }
+
+/* The SIM */
+.sim {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 27rem;
+  padding: 2rem 2.25rem 2.25rem;
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: 1.75rem 0 1.75rem 1.75rem;
+  transition: filter 1.2s ease;
+  /* A shape much larger than the card, with only its cut corner in view. */
+  mask: url("/sim-corner.svg") right top / 75rem 75rem no-repeat;
+}
+/* The back of the card has its cut corner on the other side. So has a card that is read from the right. */
+[dir="ltr"] .sim.back .sky, [dir="rtl"] .sim:not(.back) .sky { transform: scaleX(-1); }
+.day, .dusk { position: absolute; inset: 0; }
+.day { --clouds: url("/clouds-day.webp"); background: linear-gradient(#1561dc, #2f7fee 45%, #7dbcfb 80%, #c3e3ff); }
+.dusk { --clouds: url("/clouds-dusk.webp"); background: linear-gradient(#453a9b, #8a5bb5 45%, #ee8a8d 78%, #ffc58f); opacity: var(--dusk); transition: opacity 2s ease; }
+/* Two banks of cloud drift past, the far one smaller and slower. Each picture repeats without a seam. */
+:is(.day, .dusk)::before, :is(.day, .dusk)::after { content: ""; position: absolute; left: 0; background: var(--clouds) 0 100% / var(--wide) auto repeat-x; animation: drift linear infinite; }
+:is(.day, .dusk)::before { --wide: 52rem; width: calc(100% + 52rem); height: 15.6rem; bottom: 3.75rem; opacity: .7; mask: linear-gradient(#000 45%, transparent 92%); animation-duration: 260s; animation-delay: -90s; }
+:is(.day, .dusk)::after { --wide: 100rem; width: calc(100% + 100rem); height: 30rem; bottom: -5.5rem; animation-duration: 300s; }
+@keyframes drift { to { transform: translateX(calc(var(--wide) * -1)); } }
+.grey .sky { filter: saturate(.18) brightness(.86); }
+
+.sim { color: #fff; }
+.state { display: flex; align-items: center; gap: .625rem; max-width: calc(100% - 3.5rem); min-height: 1.75rem; font-size: .9375rem; font-weight: 500; line-height: 1.4; letter-spacing: -.004em; }
+[lang="ar"] .state { font-size: .9375rem; }
+.dot { flex: none; width: .5625rem; height: .5625rem; border-radius: 50%; background: #fff; }
+.dot.on { background: #6dffa8; }
+.dot.warn { background: #ffc24b; }
+.left { margin-inline-start: .5rem; font-weight: 400; white-space: nowrap; }
+.foot { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; margin-top: auto; }
+
+/* Writing on it */
+.compose { flex: 1; display: flex; flex-direction: column; margin-top: 1.5rem; }
+.big { margin-top: 1.5rem; }
+.compose .big { flex: 1; min-height: 8rem; margin: 0 0 1rem; resize: none; }
+.big::placeholder { opacity: .72; transition: opacity .4s ease; }
+.sim:has(.flying) .big::placeholder { opacity: 0; transition: none; }
+.compose[data-size="m"] .big { font-size: 2.125rem; line-height: 1.18; letter-spacing: -.022em; }
+.compose[data-size="s"] .big { font-size: 1.375rem; line-height: 1.35; letter-spacing: -.012em; }
+[lang="ar"] .compose[data-size="m"] .big { font-size: 1.875rem; letter-spacing: 0; }
+[lang="ar"] .compose[data-size="s"] .big { font-size: 1.25rem; letter-spacing: 0; }
+/* Glass, so that dark text stays readable on moving clouds. */
+.phone, .glass { background: rgb(255 255 255 / .82); color: var(--ink); backdrop-filter: blur(1.25rem) saturate(1.5); box-shadow: 0 .375rem 1.25rem rgb(16 58 130 / .14); }
+.glass { width: fit-content; padding: .75rem 1.25rem; border-radius: 1.375rem; }
+.glass:not(:has(> :not([hidden]))) { display: none; }
+.sim .note { width: fit-content; color: inherit; }
+.sim .note.error { padding: .5rem 1rem; border-radius: 1.25rem; background: #fff; color: var(--red-text); }
+.glass .note.error { padding: 0; background: none; }
+.foot > .primary { flex: none; min-height: 3.5rem; padding: 0 2.25rem; font-size: 1.125rem; }
+.foot > .glass { margin-inline-end: auto; }
+
+.compose .foot { gap: .625rem; }
+.compose > .note { margin-bottom: .625rem; }
+
+/* The phone number. It reads from the left in every language. */
+.phone { flex: 1; display: flex; align-items: center; min-width: 0; height: 3.5rem; border-radius: 6rem; font-size: 1.125rem; transition: background-color .2s ease; }
+.phone:focus-within { background: #fff; }
+.phone.wrong { background: #fff; box-shadow: 0 0 0 2px var(--red); }
+.phone input { flex: 1; min-width: 0; height: 100%; padding: 0 .875rem; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: 0; text-align: left; }
+.phone input::placeholder { font-weight: 400; color: #6a727b; }
+.country { gap: .5rem; height: 100%; padding: 0 .75rem 0 1.375rem; border-radius: 6rem 0 0 6rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.country:active { transform: none; }
+.country::after { content: ""; width: 1px; height: 1.5rem; margin-inline-start: .375rem; background: rgb(11 13 16 / .16); }
+.country svg { width: .75rem; fill: none; stroke: #4d545c; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.flag { font-size: 1.375rem; line-height: 1; }
+.check-mark { flex: none; width: 1.375rem; margin-right: 1.25rem; fill: var(--green); opacity: 0; transform: scale(.5); transition: transform .25s cubic-bezier(.3, 1.6, .6, 1), opacity .15s ease; }
+.check-mark path { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.valid .check-mark { opacity: 1; transform: none; }
+.nudge { animation: nudge .25s ease; }
+@keyframes nudge { 25% { transform: translateX(-.25rem); } 75% { transform: translateX(.25rem); } }
+
+.countries { inset: auto; margin: 0; padding: .5rem; border: 0; border-radius: 1.75rem; background: var(--card); color: var(--ink); box-shadow: 0 1.5rem 3.5rem rgb(11 30 70 / .28); }
+.countries:popover-open { display: flex; flex-direction: column; }
+.countries input { flex: none; min-height: 2.75rem; padding: 0 1.125rem; border-radius: 6rem; background: var(--cell); appearance: none; }
+.countries input::placeholder { color: var(--muted); }
+.countries ul { flex: 1; min-height: 0; margin-top: .375rem; overflow-y: auto; overscroll-behavior: contain; }
+.countries li { display: flex; align-items: center; gap: .75rem; min-height: 2.625rem; padding: 0 1.125rem; border-radius: 6rem; cursor: pointer; }
+.countries li:hover { background: var(--cell); }
+.countries li[aria-selected="true"] { background: #e6eefc; }
+.countries .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.countries .code { color: var(--muted); font-variant-numeric: tabular-nums; }
+[dir="rtl"] .compose textarea:placeholder-shown { direction: rtl; }
+
+/* Before a phone is connected, the SIM shows its QR code */
+.pairing { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 15.5rem; gap: 2rem; align-items: end; margin-top: 1.5rem; }
+.pairing-text { display: grid; gap: .75rem; justify-items: start; align-self: stretch; grid-template-rows: auto auto 1fr; }
+.pairing-text .glass { margin-top: auto; }
+.qr { padding: 1rem; border-radius: 1.4375rem; background: #fff; }
+.qr svg { display: block; width: 100%; shape-rendering: crispEdges; }
+.pair-manual { display: grid; overflow-wrap: anywhere; justify-items: start; }
+.pair-manual strong { font-size: 1.375rem; letter-spacing: .02em; }
+
+/* What comes out from under it */
+.slip { position: relative; margin: -1.75rem 1.5rem 0; padding: 2.375rem .625rem .625rem; border-radius: 0 0 1.625rem 1.625rem; background: var(--card); overflow: hidden; }
+.waiting { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0 .75rem .25rem; }
+.message { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: .875rem; align-items: center; padding: .75rem; }
+.message span { display: block; }
+.message .tile { align-self: start; margin-top: .25rem; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .75rem; color: #fff; }
+.tile svg { width: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.message .tile:is(.sent, .delivered) { background: var(--cell); color: var(--green); }
+.tile.queued { background: var(--orange); }
+.tile.sending { background: var(--blue); }
+.tile.failed { background: var(--red); }
+.number { display: block; width: fit-content; min-height: 0; padding: 0; border-radius: .25rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.number:hover { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.text { color: var(--muted); overflow-wrap: anywhere; white-space: pre-wrap; text-align: left; }
+[dir="rtl"] .text { text-align: right; }
+.reason, .side-note .failed { color: var(--red-text); }
+.side-note { align-self: start; text-align: end; white-space: nowrap; }
+.side-note strong { display: block; }
+.time { color: var(--muted); }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.earlier { padding: .75rem .75rem .25rem; color: var(--muted); }
+.empty { padding: .75rem; color: var(--muted); }
+.more { width: calc(100% - 1.5rem); margin: .5rem .75rem .75rem; background: var(--cell); }
+/* A sent message rises into the sky, and its receipt slides out from under the card. */
+.flying { position: absolute; z-index: 1; overflow: hidden; pointer-events: none; white-space: pre-wrap; overflow-wrap: anywhere; animation: fly 1.1s cubic-bezier(.5, 0, .8, .4) forwards; }
+@keyframes fly { 25% { transform: none; opacity: 1; filter: none; } to { transform: translateY(-7rem) scale(.82); opacity: 0; filter: blur(.75rem); } }
+.fresh { animation: slide .55s cubic-bezier(.2, .9, .25, 1) both; }
+@keyframes slide { from { margin-top: -4.25rem; } }
+
+/* The back of the SIM */
+.turned .sim { animation: turn .45s cubic-bezier(.2, .8, .3, 1); }
+@keyframes turn { from { transform: perspective(70rem) rotateY(80deg); } }
+.back { min-height: 22rem; }
+.back .sky :is(.day, .dusk)::before { bottom: -.5rem; }
+.back .print { margin-top: 2.25rem; }
+.print { flex: 1; display: grid; gap: .75rem; justify-items: start; align-content: start; margin-top: 1.5rem; }
+.print button { align-self: end; }
+.print:has(> :nth-child(3)) { grid-template-rows: auto auto 1fr; }
+.token { font-size: 1.25rem; line-height: 1.35; letter-spacing: -.01em; overflow-wrap: anywhere; }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0; }
+.example { display: grid; gap: 1rem; padding: 3rem 1.5rem 1.5rem; }
+.example .secondary { background: var(--cell); }
+pre { overflow-x: auto; font-size: .8125rem; line-height: 1.7; }
+
+/* The page around it */
+.gate { display: grid; align-content: center; width: min(100% - 2rem, 40rem); min-height: 100vh; min-height: 100dvh; margin: 0 auto; padding: 5rem 0; }
+.gate .sim { min-height: 23rem; }
+.app { display: grid; grid-template-columns: auto 1fr; gap: 1.75rem 0; width: min(100% - 2rem, 46rem); margin: 0 auto; padding: 1.5rem 0 5rem; }
+.brand { display: flex; align-items: center; gap: .625rem; min-height: 2.75rem; font-weight: 500; letter-spacing: -.01em; }
+.language { min-height: 2.75rem; }
+.panel { grid-column: 1 / -1; min-width: 0; }
+.tabs { display: flex; justify-self: end; gap: 1.5rem; margin-inline-end: 5.5rem; }
+.tabs button { padding: 0; font-weight: 400; color: var(--muted); }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { font-weight: 500; color: var(--ink); }
+
+/* Settings */
+.settings { display: grid; gap: .75rem; justify-items: start; }
+.block { display: grid; gap: .75rem; justify-items: start; width: 100%; min-width: 0; margin: 0; padding: 1.5rem; border: 0; border-radius: 1.625rem; background: var(--card); }
+.block > .fields:has(+ .note:empty) { margin-bottom: -.75rem; }
+.block > p { max-width: 58ch; }
+.block > p:not(.note) { color: var(--muted); }
+.block > p:not(.note) + * { margin-top: .5rem; }
+.block .secondary { background: var(--cell); }
+.block legend { float: left; width: 100%; }
+.settings > .quiet { margin: .5rem 1.5rem; }
+
+dialog { width: min(100% - 3rem, 24rem); padding: 1.75rem; border: 0; border-radius: 1.625rem; background: var(--card); color: var(--ink); }
+dialog .quiet { padding: 0 1rem; }
+dialog p { color: var(--muted); }
+dialog .actions { margin-top: .75rem; }
+dialog::backdrop { background: rgb(11 13 16 / .35); }
+.stack { display: grid; gap: .75rem; justify-items: start; }
+
+/* The page a phone opens after scanning */
+.page { width: min(100% - 2rem, 27rem); margin: 0 auto; padding: 1.5rem 0 4rem; }
+.missing { margin-top: 1rem; color: var(--muted); }
+.page > img { display: block; margin-bottom: 2.5rem; }
+.steps { display: grid; gap: .75rem; margin: 1.75rem 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { display: grid; gap: .5rem; justify-items: start; padding: 1.5rem; border-radius: 1.625rem; background: var(--card); counter-increment: step; }
+.steps h2::before { content: counter(step) ". "; }
+.steps p { color: var(--muted); }
+.steps a.button { width: 100%; margin-top: .75rem; }
+
+@media (max-width: 40rem) {
+  h1, .big { font-size: 2.5rem; }
+  [lang="ar"] :is(h1, .big) { font-size: 2.125rem; }
+  .app { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-top: 1rem; }
+  .language { top: 1rem; }
+  .tabs { justify-self: stretch; margin: -.25rem 0 0; }
+  .sim { min-height: 25rem; padding: 1.5rem; }
+  .left { flex-basis: 100%; margin-inline-start: 1.1875rem; }
+  .state { flex-wrap: wrap; row-gap: 0; }
+  .compose[data-size="m"] .big { font-size: 1.625rem; }
+  .phone { font-size: 1.0625rem; }
+  .phone input { padding: 0 .5rem; }
+  .country { gap: .375rem; padding: 0 .375rem 0 1.125rem; }
+  .check-mark { margin-right: .875rem; }
+  .compose .foot { flex-wrap: wrap; gap: .625rem; }
+  .compose .foot > * { flex: 1 1 100%; }
+  .slip { margin-inline: .5rem; }
+  /* The number and the time share a line, and the message has the full width below them. */
+  .message { column-gap: .625rem; }
+  .message .tile { grid-row: 1 / span 3; width: 2rem; height: 2rem; }
+  .main { display: contents !important; }
+  .number { white-space: nowrap; }
+  .main span { grid-column: 2 / -1; }
+  .side-note { grid-area: 1 / 3; }
+  .side-note strong:not(.unseen) + .time { display: none; }
+  .pairing { grid-template-columns: minmax(0, 1fr); }
+  .token { font-size: 1.25rem; }
+  .side-note .time { font-size: .875rem; }
+}
+@media (prefers-reduced-motion: reduce) { .flying { display: none; } *, *::before, *::after { transition: none !important; animation: none !important; } }

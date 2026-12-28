@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel">الاتصال</string>
+
+    <string name="status_new">اربطه بلوحتك.</string>
+    <string name="detail_new">افتح لوحة التحكم على حاسوبك واختر «ربط الهاتف». سيظهر رمز لهذا الهاتف.</string>
+    <string name="status_connecting">جارٍ الاتصال.</string>
+    <string name="status_connected">جاهز للإرسال.</string>
+    <string name="detail_connected">تُرسل الرسائل عبر شريحة هذا الهاتف.</string>
+    <string name="status_offline">لا يمكن الوصول إلى الخادم.</string>
+    <string name="detail_offline">نحاول الاتصال مرة أخرى. تحقق من الإنترنت على هذا الهاتف.</string>
+    <string name="status_needs_sms">اسمح بالرسائل لتبدأ.</string>
+    <string name="detail_needs_sms">يحتاج SimRelay إلى إذنك قبل أن يرسل. إذا كنت قد منحته الإذن، فقد سحبه أندرويد.</string>
+    <string name="status_removed">انقطع الربط.</string>
+    <string name="detail_removed">أُزيل هذا الهاتف من لوحة التحكم. احصل على رمز جديد منها لربطه مرة أخرى.</string>
+
+    <string name="label_online">متصل</string>
+    <string name="label_offline">غير متصل</string>
+    <string name="label_waiting">بقيت خطوة</string>
+    <string name="label_none">غير مربوط</string>
+    <string name="no_sim">لا توجد شريحة</string>
+
+    <string name="server_short">الخادم</string>
+    <string name="server">عنوان الخادم</string>
+    <string name="code">الرمز</string>
+    <string name="connect">ربط</string>
+    <string name="connecting">جارٍ الربط</string>
+    <string name="scan">مسح الرمز</string>
+    <string name="scan_instead">مسح الرمز بدلًا من ذلك</string>
+    <string name="type_instead">كتابة الرمز بدلًا من ذلك</string>
+
+    <string name="scan_title">وجّه الهاتف نحو الرمز</string>
+    <string name="scan_text">تجده في لوحة التحكم تحت «ربط الهاتف».</string>
+    <string name="scan_other">هذا رمز آخر. اختر «ربط الهاتف» في لوحة SimRelay وامسح الرمز الظاهر فيها.</string>
+    <string name="camera_title">اسمح باستخدام الكاميرا</string>
+    <string name="camera_text">يستخدمها SimRelay لقراءة الرمز فقط، ولا يحتفظ بأي صورة.</string>
+    <string name="camera_failed_title">الكاميرا غير متاحة</string>
+    <string name="camera_failed_text">ربما يستخدمها تطبيق آخر. أغلقه وحاول مرة أخرى، أو ارجع واكتب الرمز.</string>
+
+    <string name="trust_title">الربط بـ %1$s؟</string>
+    <string name="trust_text">سيقرر هذا الخادم الرسائل التي يرسلها هاتفك. تابع فقط إذا كان الخادم لك.</string>
+
+    <string name="sms_title">اسمح بإرسال الرسائل القصيرة</string>
+    <string name="sms_text">تُرسل الرسائل عبر شريحتك وباقتك المعتادة.</string>
+    <string name="sms_blocked">إذا منع أندرويد ذلك، افتح إعدادات التطبيق، واضغط النقاط الثلاث في الأعلى، واسمح بالإعدادات المقيّدة، ثم حاول مرة أخرى.</string>
+    <string name="keep_title">أبقِ إذن الرسائل</string>
+    <string name="keep_text">يسحب أندرويد الأذونات من التطبيقات التي لا تفتحها كثيرًا، فيتوقف الإرسال. في الشاشة التالية، أوقف ذلك لتطبيق SimRelay. ستجده في الإعداد الخاص بالتطبيقات غير المستخدمة.</string>
+    <string name="open_setting">فتح الإعداد</string>
+    <string name="background_title">أبقِه يعمل في الخلفية</string>
+    <string name="background_text">وإلا أوقف أندرويد الإرسال عند إطفاء الشاشة.</string>
+    <string name="allow">سماح</string>
+
+    <string name="disconnect">قطع الاتصال</string>
+    <string name="disconnect_title">قطع اتصال هذا الهاتف؟</string>
+    <string name="disconnect_text">سيتوقف عن الإرسال حتى تربطه مرة أخرى.</string>
+    <string name="keep">إبقاؤه متصلًا</string>
+    <string name="already_title">الهاتف مربوط</string>
+    <string name="already_text">هذا الهاتف مربوط بـ %1$s. اقطع اتصاله أولًا لاستخدام خادم آخر.</string>
+
+    <string name="error_address">أدخل العنوان الظاهر في لوحة التحكم. يجب أن يبدأ بـ https، إلا إذا كان الخادم على شبكتك.</string>
+    <string name="error_code">أدخل الرمز الظاهر في لوحة التحكم، وهو من 8 خانات.</string>
+    <string name="error_unreachable">لا يمكن الوصول إلى خادم SimRelay على %1$s. تحقق من العنوان ومن الإنترنت على هذا الهاتف.</string>
+    <string name="error_wrong_code">الرمز غير صحيح أو انتهت صلاحيته. احصل على رمز جديد من لوحة التحكم.</string>
+    <string name="error_too_many">محاولات خاطئة كثيرة. حاول مرة أخرى بعد 15 دقيقة.</string>
+</resources>
